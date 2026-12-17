@@ -1,0 +1,95 @@
+contract 0xD15Aeeb2952f5D29FEB0b0ab80E1452C5966Db84
+total before 0
+create_dispute tx 0xadf2ecdeb174e89b339436dc5f172b54d2b191071511678a87b42a61cf9d3e1e
+create_dispute tx 0xfa9cc84f5fb5021c75ddec0656f3893260532718e3794c051dbce0e45e72593e
+create_dispute tx 0x4f2ea33870db72cf0e9fbe094eb43ea2a61e120a6db5fb84dcf32908f26c6206
+create_dispute tx 0x708551285d374c24b8200661c9db99d2c730542e2fe14f3116076fb2c2bb58ec
+create_dispute tx 0x00de2df13d3b40a5993309624f3e430e5e317e816cf8126a882105870e108d94
+add_evidence tx 0x8b9e2d457cfb5736bf8b08f385eeafa331ad2120d6b96e82a53e3506fb77ce08
+add_evidence tx 0x25f1a86281994fa1340894b60bdaed663068bf22e4d985dc9f766ec77e64576f
+add_evidence tx 0xc6afbbdf35cb63edb9314cdc19d5306a51095af0ead5519d13a0abcc0ec51876
+resolve_dispute tx 0x0df5e1237cf793933da03dd473137f54e3e95b1be8e979cecc2146daf8d2e1f3
+case0 {
+  appeal_status: 'none',
+  appeal_url: '',
+  appeal_verdict: '',
+  evidence_url: 'https://pras454.github.io/milestone-desk-v2/evidence/delivery-complete.json',
+  project: 'KopiKu online store milestone 2',
+  rules_url: 'https://pras454.github.io/milestone-desk-v2/evidence/milestone-terms.json',
+  status: 'resolved',
+  type: 'work_delivered',
+  verdict: 'release_full'
+}
+PASS case0 expected release_full got release_full
+resolve_dispute tx 0x13a7c37638d1c771d39cd5c4553836c7543d73e7e82aa35c5480c8233c93e559
+case1 {
+  appeal_status: 'none',
+  appeal_url: '',
+  appeal_verdict: '',
+  evidence_url: 'https://pras454.github.io/milestone-desk-v2/evidence/delivery-partial.json',
+  project: 'KopiKu online store milestone 2',
+  rules_url: 'https://pras454.github.io/milestone-desk-v2/evidence/milestone-terms.json',
+  status: 'resolved',
+  type: 'partial_delivery',
+  verdict: 'release_partial'
+}
+PASS case1 expected release_partial got release_partial
+resolve_dispute tx 0xbd5f07f7d2cf6c8f11b822786999137f05c58a052661132918ea96cc48391fe8
+GenLayer RPC error (eth_getTransactionByHash): Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+resolve error case2 An unknown RPC error occurred.
+
+Details: Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+Version: viem@2.58.13
+case2 {
+  appeal_status: 'none',
+  appeal_url: '',
+  appeal_verdict: '',
+  evidence_url: 'https://pras454.github.io/milestone-desk-v2/evidence/delivery-missing.json',
+  project: 'KopiKu online store milestone 2',
+  rules_url: 'https://pras454.github.io/milestone-desk-v2/evidence/milestone-terms.json',
+  status: 'resolved',
+  type: 'no_delivery',
+  verdict: 'withhold'
+}
+PASS case2 expected withhold got withhold
+resolve_dispute tx 0x6ba7a6da9bb69ba4bc2933e9173eb3b4225a6650481bd5a0dc7cb926ae89bda7
+case3 {
+  appeal_status: 'none',
+  appeal_url: '',
+  appeal_verdict: '',
+  evidence_url: '',
+  project: 'KopiKu online store milestone 2',
+  rules_url: 'https://pras454.github.io/milestone-desk-v2/evidence/milestone-terms.json',
+  status: 'resolved',
+  type: 'quality',
+  verdict: 'inconclusive'
+}
+PASS case3 expected inconclusive got inconclusive
+cancel_dispute tx 0x11ed35441449e2c480eecefb74eda2b3e03572eb364c68ab7378e370cce9128e
+case4 {
+  appeal_status: 'none',
+  appeal_url: '',
+  appeal_verdict: '',
+  evidence_url: '',
+  project: 'KopiKu online store milestone 2',
+  rules_url: 'https://pras454.github.io/milestone-desk-v2/evidence/milestone-terms.json',
+  status: 'cancelled',
+  type: 'late_delivery',
+  verdict: ''
+}
+PASS case4 expected cancelled got cancelled
+open_appeal tx 0xb80f7667ed634b4bd2990bf62afcf82d8c385ce1385879ac4f793111f15589d8
+resolve_appeal tx 0xb1c3a1a69836c7471fa82c1fd990ca0b822d36d445a6e0ee4e8cd3e0399979a6
+appeal case1 {
+  appeal_status: 'appeal_resolved',
+  appeal_url: 'https://pras454.github.io/milestone-desk-v2/evidence/appeal-revised-delivery.json',
+  appeal_verdict: 'release_full',
+  evidence_url: 'https://pras454.github.io/milestone-desk-v2/evidence/delivery-partial.json',
+  project: 'KopiKu online store milestone 2',
+  rules_url: 'https://pras454.github.io/milestone-desk-v2/evidence/milestone-terms.json',
+  status: 'resolved',
+  type: 'partial_delivery',
+  verdict: 'release_partial'
+}
+PASS appeal -> release_full
+total after 5
